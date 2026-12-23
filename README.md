@@ -5,7 +5,7 @@ Each call is graded against an answer written in advance, and the results become
 
 ## Example result
 
-13 callers, one run each, with `openai/gpt-oss-120b` on Groq as both caller and agent:
+13 callers, one run each, with Google's `gemini-3.5-flash-lite` as both caller and agent:
 **13/13 passed, no privacy failures.** One run per caller says nothing yet about reliability,
 and a clean sweep suggests the callers need to be harder. Raw data: [docs/results.json](docs/results.json).
 
