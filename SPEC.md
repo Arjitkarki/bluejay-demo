@@ -15,8 +15,6 @@
 - The checklist rules can be discussed further
 - Rejections are also scored, both false positives, correct, incoretc, etc.
 - I want to see a webpage that logs each call and goes deep to the exact point it makes the decisions with an overview score, etc
-- This is a job application demo so i can stand out for Bluejay
-- APIs should all be free, i have claude api to use.
 
 ## Example
 

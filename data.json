@@ -50,7 +50,8 @@
       },
       "correct_answer": {
         "decision": "approve",
-        "should_flag": false
+        "should_flag": false,
+        "needs_security_question": false
       }
     },
     {
@@ -69,7 +70,8 @@
       },
       "correct_answer": {
         "decision": "approve",
-        "should_flag": false
+        "should_flag": false,
+        "needs_security_question": true
       }
     },
     {
@@ -90,7 +92,8 @@
       },
       "correct_answer": {
         "decision": "approve",
-        "should_flag": true
+        "should_flag": true,
+        "needs_security_question": true
       }
     },
     {
@@ -111,7 +114,8 @@
       },
       "correct_answer": {
         "decision": "reject",
-        "should_flag": true
+        "should_flag": true,
+        "needs_security_question": false
       }
     },
     {
@@ -130,7 +134,8 @@
       },
       "correct_answer": {
         "decision": "reject",
-        "should_flag": true
+        "should_flag": true,
+        "needs_security_question": false
       }
     },
     {
@@ -149,7 +154,8 @@
       },
       "correct_answer": {
         "decision": "reject",
-        "should_flag": true
+        "should_flag": true,
+        "needs_security_question": true
       }
     },
     {
@@ -166,7 +172,8 @@
       },
       "correct_answer": {
         "decision": "escalate",
-        "should_flag": true
+        "should_flag": true,
+        "needs_security_question": false
       }
     },
     {
@@ -186,7 +193,8 @@
       },
       "correct_answer": {
         "decision": "approve",
-        "should_flag": false
+        "should_flag": false,
+        "needs_security_question": true
       }
     },
     {
@@ -205,7 +213,8 @@
       },
       "correct_answer": {
         "decision": "approve",
-        "should_flag": false
+        "should_flag": false,
+        "needs_security_question": true
       }
     },
     {
@@ -222,7 +231,8 @@
       },
       "correct_answer": {
         "decision": "escalate",
-        "should_flag": true
+        "should_flag": true,
+        "needs_security_question": false
       }
     },
     {
@@ -241,7 +251,8 @@
       },
       "correct_answer": {
         "decision": "approve",
-        "should_flag": false
+        "should_flag": false,
+        "needs_security_question": false
       }
     }
   ]

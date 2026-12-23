@@ -50,7 +50,7 @@ def run_call(client: anthropic.Anthropic, caller: dict, account: dict) -> list[d
         f"Your details: {json.dumps(caller['caller'])}\n"
         "Give the PINs in pins_to_try one at a time, in order. A null means you don't know it.\n"
         "Speak English the way a Nepali speaker would. Say one or two short sentences, "
-        "spoken words only. Give details only when asked."
+        "spoken words only, with numbers written as digits. Give details only when asked."
     )
     # shortcut: the agent sees the PIN and answer; move checking into a tool before real data is used.
     agent_system = (
