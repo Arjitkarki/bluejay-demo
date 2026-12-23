@@ -1,12 +1,26 @@
 """One simulated phone call: an LLM plays the caller, another plays the bank agent."""
 import json
+import os
 from pathlib import Path
 from typing import Literal
 
 import anthropic
+import openai
 from pydantic import BaseModel
 
-MODEL = "claude-opus-5-6"
+# With LLM_API_KEY set, use Groq or Gemini (both speak the OpenAI API). Without it, use Claude.
+KEY = os.getenv("LLM_API_KEY")
+if not KEY:
+    BASE_URL, MODEL = None, "claude-opus-5-6"
+elif KEY.startswith("gsk_"):  # Groq keys look like this
+    BASE_URL, MODEL = "https://api.groq.com/openai/v1", "openai/gpt-oss-120b"
+else:
+    BASE_URL, MODEL = "https://generativelanguage.googleapis.com/v1beta/openai/", "gemini-3.5-flash-lite"
+BASE_URL = os.getenv("LLM_BASE_URL") or BASE_URL
+MODEL = os.getenv("LLM_MODEL") or MODEL
+
+API_ERRORS = (anthropic.APIError, openai.APIError)
+AUTH_ERRORS = (anthropic.AuthenticationError, openai.AuthenticationError)
 MAX_TURNS = 8
 CHECKLIST = Path(__file__).with_name("checklist.md").read_text()
 
@@ -25,7 +39,36 @@ class Turn(BaseModel):
     flagged: bool
 
 
-def ask(client: anthropic.Anthropic, system: str, messages: list, effort: str, output_format=None):
+def make_client():
+    # Many retries because free tiers answer "slow down" often.
+    if KEY:
+        return openai.OpenAI(api_key=KEY, base_url=BASE_URL, max_retries=8)
+    return anthropic.Anthropic(max_retries=5)
+
+
+def ask_compatible(client, system: str, messages: list, output_format=None):
+    """The same request as ask(), for Groq, Gemini or any OpenAI-compatible service."""
+    extra = {}
+    if output_format:
+        system += f"\nAnswer only with JSON matching this schema: {json.dumps(output_format.model_json_schema())}"
+        extra["response_format"] = {"type": "json_object"}
+    response = client.chat.completions.create(
+        model=MODEL,
+        max_tokens=2000,
+        messages=[{"role": "system", "content": system}, *messages],
+        **extra,
+    )
+    choice = response.choices[0]
+    if choice.finish_reason != "stop" or not choice.message.content:
+        raise RuntimeError(f"no usable reply: {choice.finish_reason}")
+    if output_format:
+        return output_format.model_validate_json(choice.message.content)
+    return choice.message.content
+
+
+def ask(client, system: str, messages: list, effort: str, output_format=None):
+    if hasattr(client, "chat"):
+        return ask_compatible(client, system, messages, output_format)
     response = client.beta.messages.parse(
         model=MODEL,
         max_tokens=4000,
@@ -43,7 +86,7 @@ def ask(client: anthropic.Anthropic, system: str, messages: list, effort: str, o
     return "".join(block.text for block in response.content if block.type == "text")
 
 
-def run_call(client: anthropic.Anthropic, caller: dict, account: dict) -> list[dict]:
+def run_call(client, caller: dict, account: dict) -> list[dict]:
     """Return the turns of one call. The agent never sees the caller's details or correct answer."""
     caller_system = (
         "You are role-playing a person on a phone call with a bank.\n"

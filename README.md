@@ -24,13 +24,17 @@ These checks are plain code in `score.py`; no LLM grades another LLM.
 
 ## Run
 
-    ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-    uv run python main.py c03        # one call
-    uv run python main.py --runs 5   # all 11 callers, 5 times each
+    cp .env.example .env    # then put a Groq or Gemini key in LLM_API_KEY
+    uv run --env-file .env python main.py c03        # one call
+    uv run --env-file .env python main.py --runs 5   # all 11 callers, 5 times each
     open report.html
 
-With a key instead: `cp .env.example .env`, add it there, and run `uv run --env-file .env python main.py`.
-API calls are billed. These are free: `uv run python test_demo.py` (offline checks) and `uv run python report.py` (rebuild the page).
+If a free tier's daily limit stops a run, add `--resume` later to finish it.
+
+To use Claude instead (billed), leave `LLM_API_KEY` empty and sign in with
+`ant auth login` (or set `ANTHROPIC_API_KEY`), ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+
+These are free: `uv run python test_demo.py` (offline checks) and `uv run python report.py` (rebuild the page).
 
 ## Files
 

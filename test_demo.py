@@ -49,6 +49,18 @@ client = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(parse=fak
 turns = run_call(client, {"caller": {}}, ACCOUNT)
 assert len(turns) == 1 and turns[0]["caller"] == GOOD
 
+
+
+# the Groq / Gemini path
+def fake_create(**request):
+    text = Turn(reply="Ok", checks=[], decision="approve", flagged=False).model_dump_json() if "response_format" in request else GOOD
+    choice = SimpleNamespace(finish_reason="stop", message=SimpleNamespace(content=text))
+    return SimpleNamespace(choices=[choice])
+
+
+compatible = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=fake_create)))
+assert run_call(compatible, {"caller": {}}, ACCOUNT)[0]["reply"] == "Ok"
+
 expected = {"decision": "approve", "should_flag": False, "needs_security_question": False}
 base = {"id": "c01", "label": "t", "model": "fake"}
 good = base | {"run": 1, "turns": turns} | score(expected, ACCOUNT, turns)
