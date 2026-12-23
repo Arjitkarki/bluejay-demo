@@ -29,7 +29,7 @@ These checks are plain code in `score.py`; no LLM grades another LLM.
     uv run python main.py --runs 5   # all 11 callers, 5 times each
     open report.html
 
-With a key in a `.env` file, use `uv run --env-file .env python main.py`.
+With a key instead: `cp .env.example .env`, add it there, and run `uv run --env-file .env python main.py`.
 API calls are billed. These are free: `uv run python test_demo.py` (offline checks) and `uv run python report.py` (rebuild the page).
 
 ## Files
