@@ -3,6 +3,14 @@
 Test a bank's AI phone agent with simulated callers. Some are honest, some forgetful, some are impostors.
 Each call is graded against an answer written in advance, and the results become one HTML page.
 
+## Example result
+
+13 callers, one run each, with `openai/gpt-oss-120b` on Groq as both caller and agent:
+**13/13 passed, no privacy failures.** One run per caller says nothing yet about reliability,
+and a clean sweep suggests the callers need to be harder. Raw data: [docs/results.json](docs/results.json).
+
+![Report showing 13 callers, all passing](docs/report.png)
+
 ## Why Nepali bank callers
 
 Many Nepalis work abroad and send money home, so international transfers and identity checks matter.
@@ -26,7 +34,7 @@ These checks are plain code in `score.py`; no LLM grades another LLM.
 
     cp .env.example .env    # then put a Groq or Gemini key in LLM_API_KEY
     uv run --env-file .env python main.py c03        # one call
-    uv run --env-file .env python main.py --runs 5   # all 11 callers, 5 times each
+    uv run --env-file .env python main.py --runs 5   # every caller, 5 times each
     open report.html
 
 If a free tier's daily limit stops a run, add `--resume` later to finish it.
@@ -57,5 +65,5 @@ These are free: `uv run python test_demo.py` (offline checks) and `uv run python
 ## Next
 
 1. Voice: speak the callers' lines and transcribe them for the agent, with real Nepali-accented recordings.
-2. More caller packs, such as a family member who knows personal details, or an impostor who has the PIN.
+2. Harder callers and more packs: scams that unfold over many turns, stolen PIN plus security answer, callers who change the request after verification.
 3. Move PIN checking into a tool the agent calls.
